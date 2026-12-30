@@ -2,7 +2,7 @@
  * GANTI URL_DI_SINI dengan URL Web App Google Apps Script yang berakhiran /exec.
  * Contoh: https://script.google.com/macros/s/AKfycb.../exec
  */
-const APPS_SCRIPT_URL = "URL_DI_SINI";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_RhL_PH2sS7E0WtNxf3F0iRuotO2XRGPlmOSX5SjmQMBp7hT3GPFeTpJPS20XquUdVg/exec";
 
 const form = document.getElementById("memberForm");
 const submitBtn = document.getElementById("submitBtn");
