@@ -15,62 +15,73 @@
   .form-control:focus,.form-select:focus,.form-check-input:focus{border-color:#c9a35a;box-shadow:0 0 0 .25rem rgba(201,163,90,.3)}
   .form-check-input:checked{background-color:#14443a;border-color:#14443a}
   .pilih{cursor:pointer;min-height:52px}
+  .logo{max-height:96px;max-width:min(240px,80%);object-fit:contain}
+  .salah{display:none;color:#b02a37;font-size:.875rem;margin-top:.25rem}
+  .was-validated .grup:has(:invalid) .salah{display:block}
+  .wajib{color:#b02a37}
   .masa{background:#faf6ec;border:1px dashed #c9a35a}
 </style>
 </head>
 <body>
 <header class="hero text-center text-white">
-  <i class="bi bi-person-vcard fs-1 text-warning"></i>
+  <img src="logo.png" alt="Logo" class="logo bg-white rounded-3 p-2 mb-3"
+       onerror="this.outerHTML='<i class=&quot;bi bi-person-vcard fs-1 text-warning&quot;></i>'">
   <h1 class="h2 fw-semibold mb-1">Registrasi Member</h1>
   <p class="mb-0 text-white-50">Isi data pelanggan, lalu tekan Simpan</p>
 </header>
 
 <main class="container pb-4">
-  <form id="form" class="card kartu border-0 shadow-lg mx-auto" autocomplete="off">
+  <form id="form" novalidate class="card kartu border-0 shadow-lg mx-auto" autocomplete="off">
     <div class="card-body p-3 p-md-4">
       <div class="row g-3">
-        <div class="col-12">
-          <label for="nama" class="form-label fw-semibold"><i class="bi bi-person me-1"></i>Nama lengkap</label>
+        <div class="grup col-12">
+          <label for="nama" class="form-label fw-semibold"><i class="bi bi-person me-1"></i>Nama lengkap <span class="wajib">*</span></label>
           <input type="text" class="form-control form-control-lg" id="nama" name="nama" required minlength="2" maxlength="100" autocapitalize="words">
+          <div class="salah">Nama wajib diisi (minimal 2 huruf).</div>
         </div>
 
-        <div class="col-12">
-          <div class="form-label fw-semibold"><i class="bi bi-gender-ambiguous me-1"></i>Jenis kelamin</div>
+        <div class="grup col-12">
+          <div class="form-label fw-semibold"><i class="bi bi-gender-ambiguous me-1"></i>Jenis kelamin <span class="wajib">*</span></div>
           <div class="btn-group w-100" role="group">
             <input type="radio" class="btn-check" name="jenisKelamin" id="jkL" value="Laki-laki" required>
             <label class="btn btn-outline-success btn-lg fs-6" for="jkL">Laki-laki</label>
             <input type="radio" class="btn-check" name="jenisKelamin" id="jkP" value="Perempuan">
             <label class="btn btn-outline-success btn-lg fs-6" for="jkP">Perempuan</label>
           </div>
+          <div class="salah">Pilih jenis kelamin.</div>
         </div>
 
-        <fieldset class="col-12">
-          <legend class="form-label fw-semibold fs-6"><i class="bi bi-cake2 me-1"></i>Tanggal lahir</legend>
+        <fieldset class="grup col-12">
+          <legend class="form-label fw-semibold fs-6"><i class="bi bi-cake2 me-1"></i>Tanggal lahir <span class="wajib">*</span></legend>
           <div class="row g-2">
             <div class="col-3"><select class="form-select form-select-lg" id="hr" required aria-label="Tanggal"><option value="">Tgl</option></select></div>
             <div class="col-5"><select class="form-select form-select-lg" id="bl" required aria-label="Bulan"><option value="">Bulan</option></select></div>
             <div class="col-4"><select class="form-select form-select-lg" id="th" required aria-label="Tahun"><option value="">Tahun</option></select></div>
           </div>
+          <div class="salah">Lengkapi tanggal lahir yang benar.</div>
         </fieldset>
 
-        <div class="col-12">
-          <label for="noWa" class="form-label fw-semibold"><i class="bi bi-whatsapp me-1"></i>No. WhatsApp</label>
+        <div class="grup col-12">
+          <label for="noWa" class="form-label fw-semibold"><i class="bi bi-whatsapp me-1"></i>No. WhatsApp <span class="wajib">*</span></label>
           <input type="tel" class="form-control form-control-lg" id="noWa" name="noWa" required inputmode="tel" maxlength="20" placeholder="0812 3456 7890">
+          <div class="salah">Isi nomor WhatsApp yang benar, contoh 081234567890.</div>
         </div>
 
-        <div class="col-12">
-          <label for="alamat" class="form-label fw-semibold"><i class="bi bi-geo-alt me-1"></i>Alamat domisili</label>
+        <div class="grup col-12">
+          <label for="alamat" class="form-label fw-semibold"><i class="bi bi-geo-alt me-1"></i>Alamat domisili <span class="wajib">*</span></label>
           <textarea class="form-control" id="alamat" name="alamat" rows="3" required minlength="5" maxlength="300"></textarea>
+          <div class="salah">Alamat wajib diisi (minimal 5 huruf).</div>
         </div>
 
-        <fieldset class="col-12">
-          <legend class="form-label fw-semibold fs-6"><i class="bi bi-megaphone me-1"></i>Bersedia menerima broadcast dari kami?</legend>
+        <fieldset class="grup col-12">
+          <legend class="form-label fw-semibold fs-6"><i class="bi bi-megaphone me-1"></i>Bersedia menerima broadcast dari kami? <span class="wajib">*</span></legend>
           <div class="row g-2">
             <div class="col-sm-6"><label class="pilih form-check border rounded-3 d-flex align-items-center gap-2 p-3 m-0">
-              <input class="form-check-input fs-5 m-0" type="checkbox" name="broadcast" value="Ya"><span>Bersedia</span></label></div>
+              <input class="form-check-input fs-5 m-0" type="checkbox" name="broadcast" value="Ya" required><span>Bersedia</span></label></div>
             <div class="col-sm-6"><label class="pilih form-check border rounded-3 d-flex align-items-center gap-2 p-3 m-0">
-              <input class="form-check-input fs-5 m-0" type="checkbox" name="broadcast" value="Tidak"><span>Tidak bersedia</span></label></div>
+              <input class="form-check-input fs-5 m-0" type="checkbox" name="broadcast" value="Tidak" required><span>Tidak bersedia</span></label></div>
           </div>
+          <div class="salah">Ceklis salah satu.</div>
         </fieldset>
 
         <div class="col-12">
@@ -139,7 +150,10 @@ function tampilPesan(teks) {
 
 function bersihkan() {
   form.reset();
+  form.classList.remove('was-validated');
+  wajibCeklis();
   isiTanggal();
+  periksa();
   requestId = null;
   tampilPesan('');
   tampilTanggal();
@@ -169,29 +183,39 @@ $('th').addEventListener('change', isiTanggal);
 const ceklis = [...form.querySelectorAll('input[name=broadcast]')];
 ceklis.forEach(c => c.addEventListener('change', () => {
   if (c.checked) ceklis.forEach(x => { if (x !== c) x.checked = false; });
+  wajibCeklis();
 }));
+function wajibCeklis() {
+  const kosong = !ceklis.some(x => x.checked);
+  ceklis.forEach(x => x.required = kosong);
+}
+
+// Aturan tambahan di luar "wajib diisi"
+const nomorWa = v => v.replace(/\D/g, '').replace(/^62/, '0').replace(/^8/, '08');
+function periksa() {
+  const cek = (el, salah) => el.setCustomValidity(salah ? 'salah' : '');
+  cek($('nama'), $('nama').value.trim().length < 2);
+  cek($('alamat'), $('alamat').value.trim().length < 5);
+  cek($('noWa'), !/^08\d{7,12}$/.test(nomorWa($('noWa').value)));
+  cek($('hr'), `${$('th').value}-${$('bl').value}-${$('hr').value}` > hariIni() && !!$('th').value);
+}
+form.addEventListener('input', periksa);
+form.addEventListener('change', periksa);
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
   tampilPesan('');
   const data = Object.fromEntries(new FormData(form));
 
+  periksa();
+  form.classList.add('was-validated');
+  if (!form.checkValidity()) {
+    tampilPesan('Semua isian wajib diisi. Periksa bagian yang bertanda merah.');
+    form.querySelector('input:invalid, select:invalid, textarea:invalid').focus();
+    return;
+  }
   data.tglLahir = `${$('th').value}-${$('bl').value}-${$('hr').value}`;
-  if (data.tglLahir > hariIni()) {
-    tampilPesan('Tanggal lahir tidak boleh melebihi hari ini.');
-    return;
-  }
-  if (!data.broadcast) {
-    tampilPesan('Ceklis Bersedia atau Tidak bersedia menerima broadcast.');
-    return;
-  }
-
-  const wa = data.noWa.replace(/\D/g, '').replace(/^0/, '62').replace(/^8/, '628');
-  if (!/^628\d{7,12}$/.test(wa)) {
-    tampilPesan('Nomor WhatsApp belum valid. Contoh: 081234567890');
-    $('noWa').focus();
-    return;
-  }
+  data.noWa = nomorWa(data.noWa);
   if (!SCRIPT_URL.startsWith('https://')) {
     tampilPesan('SCRIPT_URL belum diisi. Lihat PANDUAN.md.');
     return;
