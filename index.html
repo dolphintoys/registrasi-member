@@ -149,11 +149,12 @@
           <h2 class="h4 mt-2">Member terdaftar</h2>
         </div>
         <dl class="row mb-3">
-          <dt class="col-5 text-secondary fw-normal">ID Member</dt><dd class="col-7 fw-bold" id="hId"></dd>
+          <dt class="col-5 text-secondary fw-normal">ID Customer</dt><dd class="col-7 fw-bold" id="hId"></dd>
           <dt class="col-5 text-secondary fw-normal">Nama</dt><dd class="col-7 fw-bold text-break" id="hNama"></dd>
           <dt class="col-5 text-secondary fw-normal">Registrasi</dt><dd class="col-7 fw-bold" id="hReg"></dd>
           <dt class="col-5 text-secondary fw-normal">Berlaku s.d.</dt><dd class="col-7 fw-bold" id="hExp"></dd>
         </dl>
+        <div class="alert alert-warning py-2" id="hSisa" hidden></div>
         <button type="button" class="btn btn-utama btn-lg w-100" data-bs-dismiss="modal">Daftarkan member berikutnya</button>
       </div>
     </div>
@@ -323,6 +324,8 @@ form.addEventListener('submit', async e => {
       return;
     }
     $('hId').textContent = hasil.id;
+    $('hSisa').hidden = !(hasil.sisaId <= 50);
+    $('hSisa').textContent = `Stok ID Customer tinggal ${hasil.sisaId}. Segera tambahkan.`;
     $('hNama').textContent = hasil.nama;
     $('hReg').textContent = hasil.tglRegistrasi;
     $('hExp').textContent = hasil.tglExpired;
