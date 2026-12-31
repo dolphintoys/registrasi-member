@@ -156,6 +156,7 @@
           <dt class="col-5 text-secondary fw-normal">Berlaku s.d.</dt><dd class="col-7 fw-bold" id="hExp"></dd>
         </dl>
         <div class="alert alert-warning py-2" id="hSisa" hidden></div>
+        <button type="button" class="btn btn-outline-success btn-lg w-100 mb-2" id="btnSalin"><i class="bi bi-clipboard me-1"></i>Copy ID Customer</button>
         <button type="button" class="btn btn-utama btn-lg w-100" data-bs-dismiss="modal">Daftarkan member berikutnya</button>
       </div>
     </div>
@@ -341,6 +342,27 @@ form.addEventListener('submit', async e => {
 });
 
 $('btnBersih').addEventListener('click', bersihkan);
+// Tombol Copy ID Customer pada popup
+const labelSalin = $('btnSalin').innerHTML;
+$('sukses').addEventListener('show.bs.modal', () => { $('btnSalin').innerHTML = labelSalin; });
+$('btnSalin').addEventListener('click', async () => {
+  const id = $('hId').textContent;
+  let berhasil = true;
+  try {
+    await navigator.clipboard.writeText(id);
+  } catch {
+    // cadangan untuk browser lama; textarea harus berada di dalam popup
+    const t = document.createElement('textarea');
+    t.value = id;
+    $('btnSalin').after(t);
+    t.select();
+    berhasil = document.execCommand('copy');
+    t.remove();
+  }
+  $('btnSalin').innerHTML = berhasil
+    ? '<i class="bi bi-check-lg me-1"></i>ID tersalin'
+    : 'Gagal menyalin, blok ID lalu tekan Ctrl+C';
+});
 $('sukses').addEventListener('hidden.bs.modal', bersihkan);
 
 bersihkan();
